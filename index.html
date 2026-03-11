@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Agendamento do Laboratório - CETI</title>
 
-<!-- Fontes -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
-<!-- Ícones -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
-<!-- CSS -->
 <link rel="stylesheet" href="style.css">
 
-<!-- Bibliotecas PDF -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 
@@ -29,22 +27,24 @@
 <div class="container">
 
 <div class="card">
+
 <h2><i class="fas fa-plus-circle"></i> Novo Agendamento</h2>
 
 <div class="form-grid">
 
 <div class="form-group">
-<label for="professor">Professor(a)</label>
+<label>Professor</label>
 <input id="professor" placeholder="Nome do professor">
 </div>
 
 <div class="form-group">
-<label for="turma">Turma</label>
+<label>Turma</label>
 <input id="turma" placeholder="Ex: 1º Ano A">
 </div>
 
 <div class="form-group">
-<label for="dia">Dia da Semana</label>
+<label>Dia</label>
+
 <select id="dia">
 <option value="Segunda">Segunda</option>
 <option value="Terça">Terça</option>
@@ -52,24 +52,27 @@
 <option value="Quinta">Quinta</option>
 <option value="Sexta">Sexta</option>
 </select>
+
 </div>
 
 <div class="form-group">
-<label for="horario">Horário</label>
+<label>Horário</label>
+
 <select id="horario">
-<option value="07:00">07:00</option>
-<option value="08:00">08:00</option>
-<option value="09:15">09:15</option>
-<option value="10:15">10:15</option>
-<option value="11:15">11:15</option>
-<option value="13:00">13:00</option>
-<option value="14:00">14:00</option>
-<option value="15:15">15:15</option>
+<option>07:00</option>
+<option>08:00</option>
+<option>09:15</option>
+<option>10:15</option>
+<option>11:15</option>
+<option>13:00</option>
+<option>14:00</option>
+<option>15:15</option>
 </select>
+
 </div>
 
 <div class="form-group">
-<button onclick="agendar()" style="height:46px;">
+<button onclick="agendar()">
 <i class="fas fa-save"></i> Agendar
 </button>
 </div>
@@ -79,10 +82,10 @@
 
 <div class="card">
 
-<h2><i class="fas fa-calendar-alt"></i> Agenda Semanal do Laboratório</h2>
+<h2><i class="fas fa-calendar-alt"></i> Agenda Semanal</h2>
 
 <button class="btn-pdf" onclick="gerarPDF()">
-<i class="fas fa-file-pdf"></i> Baixar Agenda em PDF
+<i class="fas fa-file-pdf"></i> Baixar PDF
 </button>
 
 <div class="table-responsive">
@@ -90,6 +93,7 @@
 <table id="tabela">
 
 <thead>
+
 <tr>
 <th>Horário</th>
 <th>Segunda</th>
@@ -98,6 +102,7 @@
 <th>Quinta</th>
 <th>Sexta</th>
 </tr>
+
 </thead>
 
 <tbody></tbody>
@@ -105,11 +110,14 @@
 </table>
 
 </div>
-</div>
 
 </div>
 
-<footer>Criado pelo aluno Sebastião Martins — 3º A TDS</footer>
+</div>
+
+<footer>
+Criado por Sebastião Martins — 3º A TDS
+</footer>
 
 <script src="script.js"></script>
 
