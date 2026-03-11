@@ -1,77 +1,135 @@
-const dias=["Segunda","Terça","Quarta","Quinta","Sexta"]
+/* ---------------------------
+CONFIGURAÇÕES
+--------------------------- */
 
-const horarios=[
+const dias = ["Segunda","Terça","Quarta","Quinta","Sexta"]
+
+const horarios = [
 "07:00","08:00","09:15","10:15",
 "11:15","13:00","14:00","15:15"
 ]
 
-window.onload=function(){
+/* ---------------------------
+RESET SEMANAL AUTOMÁTICO
+--------------------------- */
 
-let tabela=document.querySelector("#tabela tbody")
+function calcularSemana(){
+
+let hoje = new Date()
+
+let inicioAno = new Date(hoje.getFullYear(),0,1)
+
+let diasPassados = Math.floor((hoje - inicioAno) / 86400000)
+
+return Math.ceil((diasPassados + inicioAno.getDay() + 1) / 7)
+
+}
+
+let semanaAtual = calcularSemana()
+
+let semanaSalva = localStorage.getItem("semana")
+
+if(semanaSalva != semanaAtual){
+
+localStorage.clear()
+
+localStorage.setItem("semana", semanaAtual)
+
+}
+
+/* ---------------------------
+CARREGAR TABELA
+--------------------------- */
+
+window.onload = function(){
+
+let tabela = document.querySelector("#tabela tbody")
+
+tabela.innerHTML=""
 
 horarios.forEach(h=>{
 
-let tr=document.createElement("tr")
+let linha = document.createElement("tr")
 
-tr.innerHTML=`<td>${h}</td>`
+linha.innerHTML = `<td>${h}</td>`
 
 dias.forEach(d=>{
 
-let chave=d+"-"+h
-let ag=localStorage.getItem(chave)
+let chave = d+"-"+h
 
-let td=document.createElement("td")
+let agendamento = localStorage.getItem(chave)
 
-if(ag){
+let td = document.createElement("td")
 
-td.innerHTML=`
-<div>${ag}</div>
+if(agendamento){
+
+td.innerHTML = `
+<div><strong>${agendamento}</strong></div>
 <button class="btn-excluir" onclick="remover('${chave}')">
 Excluir
-</button>`
+</button>
+`
 
 }else{
 
-td.innerHTML="-"
+td.innerHTML = `<span style="color:#999;">Livre</span>`
 
 }
 
-tr.appendChild(td)
+linha.appendChild(td)
 
 })
 
-tabela.appendChild(tr)
+tabela.appendChild(linha)
 
 })
 
 }
+
+/* ---------------------------
+AGENDAR (COM BLOQUEIO)
+--------------------------- */
 
 function agendar(){
 
-let professor=document.getElementById("professor").value
-let turma=document.getElementById("turma").value
-let dia=document.getElementById("dia").value
-let horario=document.getElementById("horario").value
+let professor = document.getElementById("professor").value.trim()
+let turma = document.getElementById("turma").value.trim()
+let dia = document.getElementById("dia").value
+let horario = document.getElementById("horario").value
 
 if(!professor || !turma){
 
-alert("Preencha professor e turma")
+alert("Preencha o professor e a turma.")
 
 return
 
 }
 
-let chave=dia+"-"+horario
+let chave = dia+"-"+horario
 
-localStorage.setItem(chave,professor+" ("+turma+")")
+/* VERIFICAR SE JÁ ESTÁ OCUPADO */
+
+if(localStorage.getItem(chave)){
+
+alert("⚠ Este horário já está reservado!")
+
+return
+
+}
+
+localStorage.setItem(chave, professor+" ("+turma+")")
 
 location.reload()
 
 }
 
+/* ---------------------------
+REMOVER AGENDAMENTO
+--------------------------- */
+
 function remover(chave){
 
-if(confirm("Deseja excluir?")){
+if(confirm("Deseja excluir este agendamento?")){
 
 localStorage.removeItem(chave)
 
@@ -81,13 +139,30 @@ location.reload()
 
 }
 
+/* ---------------------------
+GERAR PDF ESTILIZADO
+--------------------------- */
+
 function gerarPDF(){
 
 const { jsPDF } = window.jspdf
 
-let doc=new jsPDF()
+let doc = new jsPDF("landscape")
 
-doc.text("Agenda Semanal Laboratório",14,15)
+const verde = [27,94,32]
+const verdeClaro = [232,245,233]
+
+doc.setFillColor(...verde)
+doc.rect(0,0,300,20,"F")
+
+doc.setTextColor(255,255,255)
+doc.setFont("helvetica","bold")
+doc.setFontSize(18)
+
+doc.text("Agenda Semanal do Laboratório",14,13)
+
+doc.setFontSize(11)
+doc.text("CETI Landri Sales",220,13)
 
 let dados=[]
 
@@ -101,7 +176,7 @@ let chave=d+"-"+h
 
 let ag=localStorage.getItem(chave)
 
-linha.push(ag?ag:"-")
+linha.push(ag?ag:"Livre")
 
 })
 
@@ -111,11 +186,27 @@ dados.push(linha)
 
 doc.autoTable({
 
-startY:25,
+startY:30,
 
-head:[["Horário","Seg","Ter","Qua","Qui","Sex"]],
+head:[["Horário","Segunda","Terça","Quarta","Quinta","Sexta"]],
 
-body:dados
+body:dados,
+
+theme:"grid",
+
+styles:{
+halign:"center",
+fontSize:10
+},
+
+headStyles:{
+fillColor:verde,
+textColor:[255,255,255]
+},
+
+alternateRowStyles:{
+fillColor:verdeClaro
+}
 
 })
 
